@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Car Fault Diagnosis</title>
+    <style>
+        body { font-family: Arial; background:#f0f8ff; text-align:center; padding:50px; }
+        .container { background:white; padding:30px; border-radius:15px; display:inline-block; box-shadow:0 0 15px rgba(0,0,0,0.2);}
+        input[type=text] { width:300px; padding:10px; border-radius:5px; border:1px solid #ccc; }
+        button { padding:10px 20px; border:none; border-radius:5px; background:#007BFF; color:white; cursor:pointer; font-size:16px; }
+        button:hover { background:#0056b3; }
+        .result { margin-top:20px; font-size:18px; }
+        img.logo { width:100px; margin-bottom:20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="/static/logo.png" class="logo" alt="Logo">
+        <h2>Car Fault Diagnosis System</h2>
+        <form method="post">
+            <input type="text" name="user_text" placeholder="Enter symptoms..." required>
+            <button type="submit">Diagnose</button>
+        </form>
+
+        {% if result %}
+        <div class="result">
+            <p><b>Predicted Fault:</b> {{ result.predicted_fault }}</p>
+            <p><b>Matched Symptoms:</b> {{ result.matched_symptoms }}</p>
+            <p><b>Score:</b> {{ result.score }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
